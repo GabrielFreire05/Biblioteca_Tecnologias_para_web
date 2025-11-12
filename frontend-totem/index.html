@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terminal de Autoatendimento</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container-totem">
+    
+    <div class="container">
+      <h1>Retirada de Livro</h1>
+      <form id="formRetirada">
+        <div>
+          <label for="aluno_ra">Seu RA (Registro Acadêmico):</label>
+          <input type="text" id="aluno_ra" required>
+        </div>
+        <div>
+          <label for="livro_isbn_retirada">ISBN do Livro (código de barras):</label>
+          <input type="text" id="livro_isbn_retirada" required>
+        </div>
+        <button type="submit" class="btn-retirar">Confirmar Retirada</button>
+      </form>
+      <div id="mensagemRetirada" class="mensagem"></div>
+    </div>
+
+    <div class="container">
+      <h1>Devolução de Livro</h1>
+      <form id="formDevolucao">
+        <div>
+          <label for="livro_isbn_devolucao">ISBN do Livro (código de barras):</label>
+          <input type="text" id="livro_isbn_devolucao" required>
+        </div>
+        <button type="submit" class="btn-devolver">Confirmar Devolução</button>
+      </form>
+      <div id="mensagemDevolucao" class="mensagem"></div>
+    </div>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
