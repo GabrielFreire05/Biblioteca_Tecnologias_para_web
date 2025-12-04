@@ -3,24 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Consulta de Livros - Biblioteca</title>
-  
+  <title>Consulta - Biblioteca</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
 
   <nav class="menu">
-    <a href="index.html">Cadastro de Aluno</a>
-    <a href="consulta.html" class="active">Consulta de Livros</a>
-    <a href="pontuacao.html">Minha Pontuação</a>
+    <a href="index.html"><i class="fas fa-user-plus"></i> Cadastro</a>
+    <a href="consulta.html" class="active"><i class="fas fa-search"></i> Livros</a>
+    <a href="pontuacao.html"><i class="fas fa-star"></i> Pontuação</a>
   </nav>
 
   <div class="container">
-    <h2>Consulta de Livros Disponíveis</h2>
+    <h1><i class="fas fa-book-open"></i> Acervo Disponível</h1>
+    <h2>Confira os livros que você pode retirar agora</h2>
     
     <div id="lista-livros">
-      <p>Buscando livros disponíveis...</p>
+      <p style="text-align: center; color: #666;"><i class="fas fa-spinner fa-spin"></i> Carregando acervo...</p>
     </div>
+    
+    <div id="mensagem"></div>
   </div>
 
   <script src="app.js"></script>

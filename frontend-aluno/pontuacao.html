@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pontuação - Biblioteca</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <nav class="menu">
+    <a href="index.html"><i class="fas fa-user-plus"></i> Cadastro</a>
+    <a href="consulta.html"><i class="fas fa-search"></i> Livros</a>
+    <a href="pontuacao.html" class="active"><i class="fas fa-star"></i> Pontuação</a>
+  </nav>
+
+  <div class="container">
+    <h1><i class="fas fa-trophy"></i> Minha Classificação</h1>
+    <p style="text-align: center; margin-bottom: 20px; color: #666;">
+      Descubra seu nível de leitor baseado no histórico de 6 meses.
+    </p>
+    
+    <form id="formPontuacao">
+      <div>
+        <label for="ra_consulta"><i class="fas fa-id-card"></i> Digite seu RA:</label>
+        <input type="text" id="ra_consulta" required placeholder="Ex: 123456">
+      </div>
+      <button type="submit"><i class="fas fa-search"></i> Consultar Pontuação</button>
+    </form>
+    
+    <div id="resultado-pontuacao" class="resultado-box" style="display: none; margin-top: 30px; text-align: center; padding: 25px; background: #f8f9fa; border-radius: 12px; border: 1px solid #dee2e6;">
+      <h3 id="nome-aluno" style="color: #007bff; margin-bottom: 10px;"></h3>
+      <div style="font-size: 1.2rem; margin-bottom: 15px;">
+        <i class="fas fa-book-reader"></i> Livros Lidos: <strong id="qtd-livros"></strong>
+      </div>
+      <p style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: #888;">Nível Atual</p>
+      <h2 id="classificacao-texto" style="color: #28a745; font-size: 1.8rem; margin-top: 5px;"></h2>
+    </div>
+
+    <div id="mensagem"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -3,37 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Terminal de Autoatendimento</title>
+  <title>Autoatendimento - Biblioteca</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
 
   <div class="container-totem">
     
     <div class="container">
-      <h1>Retirada de Livro</h1>
+      <h1><i class="fas fa-upload" style="color: #3498db;"></i> Retirada</h1>
       <form id="formRetirada">
         <div>
-          <label for="aluno_ra">Seu RA (Registro Acadêmico):</label>
-          <input type="text" id="aluno_ra" required>
+          <label for="aluno_ra"><i class="fas fa-id-card"></i> Seu RA:</label>
+          <input type="text" id="aluno_ra" required placeholder="Digite seu RA">
         </div>
         <div>
-          <label for="livro_isbn_retirada">ISBN do Livro (código de barras):</label>
-          <input type="text" id="livro_isbn_retirada" required>
+          <label for="livro_isbn_retirada"><i class="fas fa-barcode"></i> ISBN do Livro:</label>
+          <input type="text" id="livro_isbn_retirada" required placeholder="Escaneie ou digite o código">
         </div>
-        <button type="submit" class="btn-retirar">Confirmar Retirada</button>
+        <button type="submit" class="btn-retirar">
+          <i class="fas fa-check"></i> Confirmar Retirada
+        </button>
       </form>
       <div id="mensagemRetirada" class="mensagem"></div>
     </div>
 
     <div class="container">
-      <h1>Devolução de Livro</h1>
+      <h1><i class="fas fa-download" style="color: #27ae60;"></i> Devolução</h1>
       <form id="formDevolucao">
         <div>
-          <label for="livro_isbn_devolucao">ISBN do Livro (código de barras):</label>
-          <input type="text" id="livro_isbn_devolucao" required>
+          <label for="livro_isbn_devolucao"><i class="fas fa-barcode"></i> ISBN do Livro:</label>
+          <input type="text" id="livro_isbn_devolucao" required placeholder="Escaneie ou digite o código">
         </div>
-        <button type="submit" class="btn-devolver">Confirmar Devolução</button>
+        <button type="submit" class="btn-devolver">
+          <i class="fas fa-undo"></i> Confirmar Devolução
+        </button>
       </form>
       <div id="mensagemDevolucao" class="mensagem"></div>
     </div>

@@ -4,18 +4,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const formRetirada = document.getElementById('formRetirada');
   const msgRetirada = document.getElementById('mensagemRetirada');
+  
   const formDevolucao = document.getElementById('formDevolucao');
   const msgDevolucao = document.getElementById('mensagemDevolucao');
 
-  // --- Lógica de Retirada ---
+  // Função para exibir feedback rápido no Totem
+  const mostrarFeedback = (elementoMsg, texto, tipo) => {
+    elementoMsg.textContent = texto;
+    elementoMsg.className = `mensagem ${tipo}`;
+    setTimeout(() => {
+      elementoMsg.textContent = '';
+      elementoMsg.className = 'mensagem';
+    }, 4000);
+  };
+
+  //Lógica de Retirada 
   if (formRetirada) {
     formRetirada.addEventListener('submit', async (event) => {
       event.preventDefault();
-      msgRetirada.textContent = '';
-      msgRetirada.className = 'mensagem';
-
+      
       const aluno_ra = document.getElementById('aluno_ra').value;
       const livro_isbn = document.getElementById('livro_isbn_retirada').value;
+      
+      // Feedback visual
+      const btn = formRetirada.querySelector('button');
+      const btnTextoOriginal = btn.textContent;
+      btn.textContent = 'Processando...';
+      btn.disabled = true;
 
       try {
         const response = await fetch(`${API_URL}/totem/retirar`, {
@@ -26,28 +41,31 @@ document.addEventListener('DOMContentLoaded', () => {
         const resultado = await response.json();
 
         if (response.ok) {
-          msgRetirada.textContent = resultado.message;
-          msgRetirada.className = 'mensagem sucesso';
+          mostrarFeedback(msgRetirada, resultado.message, 'sucesso');
           formRetirada.reset();
         } else {
-          msgRetirada.textContent = `Erro: ${resultado.error}`;
-          msgRetirada.className = 'mensagem erro';
+          mostrarFeedback(msgRetirada, `Erro: ${resultado.error}`, 'erro');
         }
       } catch (err) {
-        msgRetirada.textContent = 'Erro de conexão com o servidor.';
-        msgRetirada.className = 'mensagem erro';
+        mostrarFeedback(msgRetirada, 'Erro de conexão com o servidor.', 'erro');
+      } finally {
+        btn.textContent = btnTextoOriginal;
+        btn.disabled = false;
       }
     });
   }
 
-  // --- Lógica de Devolução ---
+  //Lógica de Devolução
   if (formDevolucao) {
     formDevolucao.addEventListener('submit', async (event) => {
       event.preventDefault();
-      msgDevolucao.textContent = '';
-      msgDevolucao.className = 'mensagem';
       
       const livro_isbn = document.getElementById('livro_isbn_devolucao').value;
+
+      const btn = formDevolucao.querySelector('button');
+      const btnTextoOriginal = btn.textContent;
+      btn.textContent = 'Processando...';
+      btn.disabled = true;
 
       try {
         const response = await fetch(`${API_URL}/totem/devolver`, {
@@ -58,16 +76,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const resultado = await response.json();
 
         if (response.ok) {
-          msgDevolucao.textContent = resultado.message;
-          msgDevolucao.className = 'mensagem sucesso';
+          mostrarFeedback(msgDevolucao, resultado.message, 'sucesso');
           formDevolucao.reset();
         } else {
-          msgDevolucao.textContent = `Erro: ${resultado.error}`;
-          msgDevolucao.className = 'mensagem erro';
+          mostrarFeedback(msgDevolucao, `Erro: ${resultado.error}`, 'erro');
         }
       } catch (err) {
-        msgDevolucao.textContent = 'Erro de conexão com o servidor.';
-        msgDevolucao.className = 'mensagem erro';
+        mostrarFeedback(msgDevolucao, 'Erro de conexão com o servidor.', 'erro');
+      } finally {
+        btn.textContent = btnTextoOriginal;
+        btn.disabled = false;
       }
     });
   }

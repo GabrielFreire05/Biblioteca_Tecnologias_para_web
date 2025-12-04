@@ -1,59 +1,103 @@
-const sqlite3 = require('sqlite3').verbose();
-const DB_PATH = './database/biblioteca.db';
+const mysql = require('mysql2');
 
-// Cria e abre a conexão com o banco de dados
-const db = new sqlite3.Database(DB_PATH, (err) => {
-  if (err) {
-    console.error('Erro ao abrir o banco de dados:', err.message);
-  } else {
-    console.log(`Conectado ao banco de dados em "${DB_PATH}".`);
-    
-    db.serialize(() => {
-      console.log('Verificando ou criando tabelas...');
-
-      db.run(`
-        CREATE TABLE IF NOT EXISTS Alunos (
-          aluno_id INTEGER PRIMARY KEY AUTOINCREMENT,
-          nome TEXT NOT NULL,
-          email TEXT UNIQUE NOT NULL,
-          ra TEXT UNIQUE NOT NULL
-        );
-      `, (err) => {
-        if (err) console.error('Erro tabela Alunos:', err.message);
-        else console.log("Tabela 'Alunos' OK.");
-      });
-
-      db.run(`
-        CREATE TABLE IF NOT EXISTS Livros (
-          livro_id INTEGER PRIMARY KEY AUTOINCREMENT,
-          titulo TEXT NOT NULL,
-          autor TEXT,
-          isbn TEXT UNIQUE,
-          disponivel BOOLEAN DEFAULT TRUE
-        );
-      `, (err) => {
-        if (err) console.error('Erro tabela Livros:', err.message);
-        else console.log("Tabela 'Livros' OK.");
-      });
-
-      db.run(`
-        CREATE TABLE IF NOT EXISTS Emprestimos (
-          emprestimo_id INTEGER PRIMARY KEY AUTOINCREMENT,
-          aluno_id INTEGER NOT NULL,
-          livro_id INTEGER NOT NULL,
-          data_retirada TEXT NOT NULL,
-          data_devolucao TEXT,
-          FOREIGN KEY (aluno_id) REFERENCES Alunos(aluno_id),
-          FOREIGN KEY (livro_id) REFERENCES Livros(livro_id)
-        );
-      `, (err) => {
-        if (err) console.error('Erro tabela Emprestimos:', err.message);
-        else console.log("Tabela 'Emprestimos' OK.");
-      });
-
-    });
+const connection = mysql.createConnection({
+  host: 'gateway01.us-east-1.prod.aws.tidbcloud.com',
+  port: 4000,
+  user: '4SZVS89grdSxsZy.root',
+  password: 'OYOaCpGHuaJ15bks', 
+  database: 'test',
+  ssl: {
+    rejectUnauthorized: false
   }
 });
 
+// Conecta ao banco
+connection.connect((err) => {
+  if (err) {
+    console.error('❌ Erro ao conectar no MySQL (TiDB):', err.message);
+    return;
+  }
+  console.log('✅ Conectado ao MySQL na Nuvem com sucesso!');
+  criarTabelas();
+});
 
-module.exports = db;
+connection.run = function(sql, params = [], callback) {
+  if (typeof params === 'function') {
+    callback = params;
+    params = [];
+  }
+
+  return new Promise((resolve, reject) => {
+    this.query(sql, params, function(err, results) {
+      if (err) {
+        if (callback) callback(err); 
+        return reject(err);          
+      }
+      
+      const context = { lastID: results.insertId, changes: results.affectedRows };
+      
+      if (callback) callback.call(context, null, results); 
+      resolve(context); 
+    });
+  });
+};
+
+connection.get = function(sql, params = [], callback) {
+  if (typeof params === 'function') {
+    callback = params;
+    params = [];
+  }
+
+  return new Promise((resolve, reject) => {
+    this.query(sql, params, function(err, results) {
+      if (err) {
+        if (callback) callback(err);
+        return reject(err);
+      }
+      
+      const row = results ? results[0] : undefined;
+      
+      if (callback) callback(null, row);
+      resolve(row);
+    });
+  });
+};
+
+function criarTabelas() {
+  console.log('Verificando estrutura das tabelas no TiDB...');
+
+  const tabelas = [
+    `CREATE TABLE IF NOT EXISTS Alunos (
+      aluno_id INT PRIMARY KEY AUTO_INCREMENT,
+      nome VARCHAR(255) NOT NULL,
+      email VARCHAR(255) UNIQUE NOT NULL,
+      ra VARCHAR(255) UNIQUE NOT NULL
+    )`,
+    `CREATE TABLE IF NOT EXISTS Livros (
+      livro_id INT PRIMARY KEY AUTO_INCREMENT,
+      titulo VARCHAR(255) NOT NULL,
+      autor VARCHAR(255),
+      isbn VARCHAR(255) UNIQUE,
+      disponivel BOOLEAN DEFAULT TRUE
+    )`,
+    `CREATE TABLE IF NOT EXISTS Emprestimos (
+      emprestimo_id INT PRIMARY KEY AUTO_INCREMENT,
+      aluno_id INT NOT NULL,
+      livro_id INT NOT NULL,
+      data_retirada VARCHAR(255) NOT NULL,
+      data_devolucao VARCHAR(255),
+      FOREIGN KEY (aluno_id) REFERENCES Alunos(aluno_id),
+      FOREIGN KEY (livro_id) REFERENCES Livros(livro_id)
+    )`
+  ];
+
+  tabelas.forEach(sql => {
+    connection.query(sql, (err) => {
+      if (err) console.error('Erro ao criar/verificar tabela:', err.message);
+    });
+  });
+  
+  console.log('Verificação de tabelas concluída.');
+}
+
+module.exports = connection;
